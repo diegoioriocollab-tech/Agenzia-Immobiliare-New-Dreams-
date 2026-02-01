@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Dynasty Luxe - Agenzia Immobiliare</title>
+<style>
+body {font-family: Arial, sans-serif; background: #111; color:#fff; padding:20px;}
+h1{font-size:2.5rem; color:#c9a44c;}
+h2{color:#c9a44c;}
+ul{margin:10px 0 30px 20px;}
+.section{margin-bottom:30px;}
+.immobile{margin-bottom:15px;}
+button{padding:8px 15px; background:#c9a44c; border:none; color:#111; cursor:pointer; font-weight:bold; border-radius:5px;}
+#bookingLink{margin-top:15px; background:#222; padding:10px; border-radius:5px; word-break:break-all;}
+footer{margin-top:50px; font-size:0.8rem;}
+a{color:#c9a44c;}
+</style>
+</head>
+<body>
+
+<h1>Dynasty Luxe</h1>
+<p>Selezione esclusiva di immobili di lusso</p>
+
+<div class="section">
+  <h2>Immobili Disponibili</h2>
+  
+  <div class="immobile">
+    <h3>Eclipse Towers, Penthouse Suite 3 — $1.100.000</h3>
+    <button onclick="prenota('Eclipse Towers, Penthouse Suite 3')">Prenota</button>
+  </div>
+  
+  <div class="immobile">
+    <h3>Sunset Villa, Beachfront — $2.500.000</h3>
+    <button onclick="prenota('Sunset Villa, Beachfront')">Prenota</button>
+  </div>
+  
+  <div class="immobile">
+    <h3>Skyline Apartment, Downtown — $950.000</h3>
+    <button onclick="prenota('Skyline Apartment, Downtown')">Prenota</button>
+  </div>
+
+  <div id="bookingLink" style="display:none;"></div>
+</div>
+
+<footer>
+<small>© 2026 Diegodev · Sito sviluppato da te • Prenotazioni via link automatico</small>
+</footer>
+
+<script>
+// Funzione per generare il link prenotazione
+function prenota(immobile) {
+    const nomeCliente = prompt("Inserisci il tuo nome:");
+    if (!nomeCliente) {
+        alert("Il nome è obbligatorio!");
+        return;
+    }
+
+    const dataOra = new Date().toISOString().slice(0,16).replace("T", " ");
+    const link = `${window.location.origin}${window.location.pathname}?nome=${encodeURIComponent(nomeCliente)}&immobile=${encodeURIComponent(immobile)}&data=${encodeURIComponent(dataOra)}`;
+
+    const linkBox = document.getElementById("bookingLink");
+    linkBox.style.display = 'block';
+    linkBox.innerHTML = `
+        <p><strong>Link prenotazione:</strong></p>
+        <a href="${link}" target="_blank">${link}</a>
+        <p>(copialo e invialo al barista / back-office)</p>
+    `;
+}
+
+// Se ci sono parametri nella query string, mostra la pagina di conferma
+window.onload = () => {
+    const params = new URLSearchParams(window.location.search);
+    const nome = params.get("nome");
+    const immobile = params.get("immobile");
+    const data = params.get("data");
+
+    if (nome && immobile && data) {
+        document.body.innerHTML = `
+            <h1>Prenotazione Confermata</h1>
+            <p><strong>Nome Cliente:</strong> ${nome}</p>
+            <p><strong>Immobile Prenotato:</strong> ${immobile}</p>
+            <p><strong>Data/Ora Prenotazione:</strong> ${data}</p>
+        `;
+    }
+};
+</script>
+
+</body>
+</html>
